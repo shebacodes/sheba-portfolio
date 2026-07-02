@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sheba Anyanwu</title>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white:       #FFFFFF;
+  --off-white:   #F5F5F5;
+  --blue-deep:   #111111;
+  --blue-mid:    #333333;
+  --blue-light:  #EDEDED;
+  --blue-rule:   #CCCCCC;
+  --red:         #000000;
+  --red-light:   #F0F0F0;
+  --red-mid:     #000000;
+  --text:        #000000;
+  --text-mid:    #444444;
+  --text-muted:  #777777;
+  --divider:     #DDDDDD;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════════════════════════════════
+   VIEWS
+═══════════════════════════════════════ */
+.view { display: none; min-height: 100vh; }
+.view.active { display: block; }
+
+/* ═══════════════════════════════════════
+   LANDING
+═══════════════════════════════════════ */
+#landing {
+  display: none;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+#landing.active { display: flex; }
+
+.split {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 64px 72px 120px;
+  cursor: pointer;
+  transition: flex 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.split:hover { flex: 1.18; }
+
+.split-tech { background: var(--blue-deep); }
+.split-creative { background: var(--white); border-left: 3px solid var(--red); }
+
+/* divider line */
+.split-creative::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 10%; bottom: 10%;
+  width: 3px;
+  background: var(--red);
+}
+
+.split-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards;
+  animation-delay: 0.2s;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+.typewriter {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  border-right: 3px solid;
+  width: 0ch;
+}
+
+.split-tech .typewriter {
+  animation: typing-tech 0.6s steps(4, end) forwards, blink-caret 0.75s step-end infinite;
+  animation-delay: 0.5s, 0.5s;
+  border-right-color: var(--red);
+  --char-count: 4ch;
+}
+
+.split-creative .typewriter {
+  animation: typing-creative 0.9s steps(8, end) forwards, blink-caret 0.75s step-end infinite;
+  animation-delay: 0.7s, 0.7s;
+  border-right-color: var(--blue-deep);
+  --char-count: 8ch;
+}
+
+@keyframes typing-tech {
+  from { width: 0ch; }
+  to { width: 4ch; }
+}
+
+@keyframes typing-creative {
+  from { width: 0ch; }
+  to { width: 8ch; }
+}
+
+@keyframes blink-caret {
+  0%, 100% { border-color: transparent; }
+  50% { border-color: currentColor; }
+}
+
+.split-desc {
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards;
+}
+
+.split-tech .split-desc { animation-delay: 1.5s; }
+.split-creative .split-desc { animation-delay: 1.7s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.split-cta {
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards;
+}
+
+.split-tech .split-cta { animation-delay: 1.8s; }
+.split-creative .split-cta { animation-delay: 2.0s; }
+
+.split-tech .split-eyebrow { color: rgba(255,255,255,0.5); }
+.split-creative .split-eyebrow { color: var(--red); }
+
+.split-eyebrow::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+}
+.split-tech .split-eyebrow::before { background: rgba(255,255,255,0.3); }
+.split-creative .split-eyebrow::before { background: var(--red); }
+
+.split-label {
+  font-family: 'Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.split-tech .split-label { color: var(--white); }
+.split-creative .split-label { color: var(--red); }
+
+.split-desc {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.7;
+  max-width: 340px;
+  margin-bottom: 40px;
+}
+
+.split-tech .split-desc { color: rgba(255,255,255,0.62); }
+.split-creative .split-desc { color: var(--text-mid); }
+
+.split-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 12px 28px;
+  border-radius: 2px;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 64px;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.split-cta:hover { opacity: 0.88; transform: translateX(4px); }
+
+.split-tech .split-cta {
+  background: var(--red);
+  color: var(--white);
+}
+
+.split-creative .split-cta {
+  background: var(--blue-deep);
+  color: var(--white);
+}
+
+.split-footer {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: center;
+  padding: 28px 40px;
+  pointer-events: none;
+}
+
+.split-name-center {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ═══════════════════════════════════════
+   SHARED NAV
+═══════════════════════════════════════ */
+.port-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 48px;
+  height: 60px;
+  border-bottom: 2px solid var(--blue-deep);
+  background: var(--white);
+}
+
+.port-nav.creative-nav { border-bottom-color: var(--red); }
+
+.nav-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.nav-back:hover { color: var(--blue-deep); }
+.creative-nav .nav-back:hover { color: var(--red); }
+
+.nav-back svg { width: 14px; height: 14px; }
+
+.nav-id {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tech-nav .nav-id { color: var(--blue-deep); }
+.creative-nav .nav-id { color: var(--red); }
+
+.nav-links-row {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links-row a {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.tech-nav .nav-links-row a:hover { color: var(--blue-deep); }
+.creative-nav .nav-links-row a:hover { color: var(--red); }
+
+/* ═══════════════════════════════════════
+   SHARED SECTION STYLES
+═══════════════════════════════════════ */
+.port-section {
+  padding: 80px 48px;
+  border-top: 1px solid var(--divider);
+}
+.port-section.alt { background: var(--off-white); }
+.port-section:first-of-type { border-top: none; }
+
+.s-eye {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.tech-view .s-eye { color: var(--red); }
+.creative-view .s-eye { color: var(--blue-mid); }
+
+.s-title {
+  font-family: 'Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 52px;
+}
+.tech-view .s-title { color: var(--blue-deep); }
+.creative-view .s-title { color: var(--text); }
+
+/* ═══════════════════════════════════════
+   TECH HERO
+═══════════════════════════════════════ */
+.tech-hero {
+  background: var(--blue-deep);
+  padding: 80px 48px 72px;
+  position: relative;
+}
+.tech-hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--red);
+}
+.tech-hero-eye {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--blue-rule);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tech-hero-eye::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--red);
+  display: block;
+}
+.tech-hero h1 {
+  font-family: 'Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: clamp(44px, 7vw, 84px);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+.tech-hero h1 strong { color: var(--red); font-weight: 700; }
+.tech-hero p {
+  max-width: 560px;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 36px;
+}
+.tech-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.tech-pill {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.65);
+  border-radius: 100px;
+}
+.tech-pill.hi {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+
+/* ═══════════════════════════════════════
+   TIMELINE
+═══════════════════════════════════════ */
+.timeline { position: relative; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 136px; top: 12px; bottom: 12px;
+  width: 2px;
+  background: var(--blue-light);
+}
+.tl-row {
+  display: grid;
+  grid-template-columns: 136px 1fr;
+  gap: 0 40px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--divider);
+  position: relative;
+}
+.tl-row:last-child { border-bottom: none; }
+.tl-year {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  text-align: right;
+  padding-right: 18px;
+  padding-top: 4px;
+}
+.tl-dot {
+  position: absolute;
+  left: 130px; top: 32px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 3px solid var(--blue-mid);
+  z-index: 1;
+}
+.tl-dot.red { border-color: var(--red); }
+.tl-body { padding-left: 24px; }
+.tl-role { font-size: 14px; font-weight: 700; color: var(--blue-deep); margin-bottom: 2px; }
+.tl-org {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 8px;
+}
+.tl-desc { font-size: 13px; color: var(--text-mid); line-height: 1.65; max-width: 580px; }
+.tl-badge {
+  display: inline-block;
+  font-size: 9px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 10px;
+  background: var(--blue-light);
+  color: var(--blue-mid);
+  border-radius: 3px;
+  margin-top: 10px;
+}
+
+/* ═══════════════════════════════════════
+   CASE CARDS (TECH)
+═══════════════════════════════════════ */
+.cases-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 20px;
+}
+.case-card {
+  background: var(--white);
+  border: 1px solid var(--divider);
+  border-top: 3px solid var(--blue-mid);
+  padding: 32px 28px;
+  cursor: pointer;
+  transition: border-top-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.case-card:hover {
+  border-top-color: var(--red);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transform: translateY(-2px);
+}
+.cc-client {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 8px;
+}
+.cc-title {
+  font-family: 'Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 20px; font-weight: 700;
+  color: var(--blue-deep); line-height: 1.25;
+  margin-bottom: 12px;
+}
+.cc-desc { font-size: 13px; color: var(--text-mid); line-height: 1.7; margin-bottom: 20px; }
+.cc-meta { display: flex; flex-direction: column; gap: 12px; padding-top: 18px; border-top: 1px solid var(--divider); }
+.meta-lbl {
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--blue-mid); margin-bottom: 3px;
+}
+.meta-txt { font-size: 12px; color: var(--text-mid); line-height: 1.6; }
+.cc-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 14px; }
+.case-card::after {
+  content: 'View case study →';
+  display: block;
+  margin-top: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+.case-card:hover::after { color: var(--red); }
+.tag {
+  font-size: 9px; font-weight: 600;
+  letter-spacing: 0.09em; text-transform: uppercase;
+  padding: 3px 9px;
+  background: var(--blue-light);
+  color: var(--blue-mid);
+  border-radius: 3px;
+}
+.tag.red { background: var(--red-light); color: var(--red); }
+
+/* ═══════════════════════════════════════
+   CERTIFICATIONS
+═══════════════════════════════════════ */
+.cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.cert-card {
+  background: var(--white);
+  border: 1px solid var(--divider);
+  padding: 24px 26px;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+.cert-dot {
+  flex: 0 0 12px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  margin-top: 4px;
+}
+.cert-dot.active { background: transparent; border: 2px solid var(--red); animation: pulse 2s infinite; }
+.cert-dot.done { background: var(--blue-deep); }
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:0.4; transform:scale(0.82); }
+}
+.cert-name { font-size: 14px; font-weight: 700; color: var(--blue-deep); margin-bottom: 3px; line-height: 1.3; }
+.cert-org {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 7px;
+}
+.cert-desc { font-size: 12px; color: var(--text-mid); line-height: 1.6; }
+.cert-badge {
+  display: inline-block;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 3px; margin-top: 8px;
+}
+.badge-ip { background: var(--red-light); color: var(--red); }
+.badge-done { background: var(--blue-light); color: var(--blue-mid); }
+
+/* ═══════════════════════════════════════
+   CREATIVE HERO
+═══════════════════════════════════════ */
+.creative-hero {
+  background: var(--white);
+  padding: 80px 48px 72px;
+  border-bottom: 3px solid var(--red);
+}
+.creative-hero-eye {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--blue-mid); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.creative-hero-eye::before {
+  content: '';
+  width: 28px; height: 2px;
+  background: var(--red); display: block;
+}
+.creative-hero h1 {
+  font-family: 'Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: clamp(44px, 7vw, 84px);
+  font-weight: 300;
+  color: var(--text);
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+.creative-hero h1 strong { color: var(--red); font-weight: 700; }
+.creative-hero p {
+  max-width: 560px;
+  font-size: 14px; font-weight: 300;
+  line-height: 1.75; color: var(--text-mid);
+  margin-bottom: 36px;
+}
+.creative-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.creative-pill {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 5px 14px;
+  border: 1px solid var(--divider);
+  color: var(--text-mid);
+  border-radius: 100px;
+}
+.creative-pill.hi {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+
+/* ═══════════════════════════════════════
+   CREATIVE PROMPT CARDS
+═══════════════════════════════════════ */
+.creative-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.c-card {
+  background: var(--white);
+  border: 1px solid var(--divider);
+  border-left: 4px solid var(--red);
+  padding: 32px 28px;
+  cursor: pointer;
+  transition: border-left-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.c-card:hover {
+  border-left-color: var(--blue-deep);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+  transform: translateY(-2px);
+}
+.c-card.wide { grid-column: span 2; }
+.c-client {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--blue-mid); margin-bottom: 8px;
+}
+.c-title {
+  font-family: 'Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 20px; font-weight: 700;
+  color: var(--red); line-height: 1.25;
+  margin-bottom: 12px;
+}
+.c-desc { font-size: 13px; color: var(--text-mid); line-height: 1.7; margin-bottom: 20px; }
+.c-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 18px; border-top: 1px solid var(--divider); }
+.c-card.wide .c-meta { grid-template-columns: 1fr 1fr 1fr; }
+.c-lbl {
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 3px;
+}
+.c-txt { font-size: 12px; color: var(--text-mid); line-height: 1.6; }
+.c-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 14px; }
+.c-card::after {
+  content: 'View case study →';
+  display: block;
+  margin-top: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+.c-card:hover::after { color: var(--blue-deep); }
+.c-tag {
+  font-size: 9px; font-weight: 600;
+  letter-spacing: 0.09em; text-transform: uppercase;
+  padding: 3px 9px;
+  background: var(--red-light);
+  color: var(--red);
+  border-radius: 3px;
+}
+.c-tag.blue {
+  background: var(--blue-light);
+  color: var(--blue-mid);
+}
+
+/* ═══════════════════════════════════════
+   FILM LIST
+═══════════════════════════════════════ */
+.film-list { display: flex; flex-direction: column; }
+.film-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 110px;
+  gap: 28px;
+  align-items: start;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--divider);
+}
+.film-row:first-child { border-top: 1px solid var(--divider); }
+.film-type {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-muted); padding-top: 3px;
+}
+.film-title {
+  font-family: 'Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 19px; font-weight: 700;
+  color: var(--red); font-style: italic;
+  margin-bottom: 7px;
+}
+.film-desc { font-size: 13px; color: var(--text-mid); line-height: 1.65; }
+.film-status {
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 5px 11px; border-radius: 3px;
+  text-align: center; margin-top: 3px;
+}
+.fs-dev { background: var(--red-light); color: var(--red); border: 1px solid #F0C0C0; }
+.fs-active { background: var(--blue-light); color: var(--blue-mid); border: 1px solid var(--blue-rule); }
+
+/* ═══════════════════════════════════════
+   SHARED FOOTER
+═══════════════════════════════════════ */
+.port-footer {
+  padding: 48px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.tech-view .port-footer { background: var(--blue-deep); }
+.creative-view .port-footer { background: var(--red); }
+.footer-name {
+  font-family: 'Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 26px; font-weight: 300;
+  color: var(--white); margin-bottom: 6px;
+}
+.footer-name span { font-weight: 700; }
+.footer-contact { font-size: 12px; color: rgba(255,255,255,0.6); }
+.footer-contact a {
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,0.4);
+  padding-bottom: 1px;
+}
+.footer-right {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  text-align: right; line-height: 2.2;
+}
+
+/* ═══════════════════════════════════════
+   PROJECT DETAIL PAGE
+═══════════════════════════════════════ */
+.proj-hero {
+  padding: 72px 48px 56px;
+  border-bottom: 3px solid var(--red);
+}
+.proj-hero.creative-flavor { border-bottom-color: var(--blue-deep); }
+.proj-eyebrow {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 16px;
+}
+.proj-title {
+  font-family: 'Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  margin-bottom: 18px;
+}
+.proj-client {
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+.proj-tags-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.proj-body {
+  max-width: 760px;
+  padding: 56px 48px;
+}
+.proj-lede {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--text-mid);
+  margin-bottom: 48px;
+  font-weight: 300;
+}
+.proj-block { margin-bottom: 40px; }
+.proj-block-label {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 14px;
+}
+.creative-detail .proj-block-label { color: var(--blue-deep); }
+.proj-block-text {
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--text-mid);
+}
+.proj-block-text + .proj-block-text { margin-top: 14px; }
+
+.proj-nav-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 48px;
+  border-top: 1px solid var(--divider);
+}
+.proj-nav-link {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: pointer;
+  background: none; border: none;
+  transition: color 0.2s;
+}
+.proj-nav-link:hover { color: var(--text); }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media (max-width: 768px) {
+  #landing.active { flex-direction: column; }
+  .split { padding: 52px 28px; flex: 1 !important; }
+  .split-creative::before { display: none; }
+  .split-creative { border-left: none; border-top: 3px solid var(--red); }
+  .split-label { font-size: 14px; }
+  .port-nav { padding: 0 20px; }
+  .nav-links-row { display: none; }
+  .port-section { padding: 56px 20px; }
+  .tech-hero, .creative-hero { padding: 72px 20px 56px; }
+  .cases-grid, .creative-grid, .cert-grid { grid-template-columns: 1fr; }
+  .c-card.wide { grid-column: span 1; }
+  .c-card.wide .c-meta { grid-template-columns: 1fr; }
+  .film-row { grid-template-columns: 1fr; gap: 8px; }
+  .timeline::before { display: none; }
+  .tl-row { grid-template-columns: 1fr; gap: 4px; }
+  .tl-year { text-align: left; padding-right: 0; font-size: 10px; }
+  .tl-dot { display: none; }
+  .tl-body { padding-left: 0; }
+  .port-footer { flex-direction: column; gap: 24px; align-items: flex-start; padding: 40px 20px; }
+  .footer-right { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ LANDING ═══════════ -->
+<div id="landing" class="active">
+
+  <div class="split split-tech" onclick="showView('tech')">
+    <div class="split-eyebrow">AI &amp; Prompt Engineering</div>
+    <div class="split-label"><span class="typewriter">Tech</span></div>
+    <p class="split-desc">Constraint enforcement, auto-rater systems, golden datasets, and AI agent architecture — built for Google, Google DeepMind, and LinkedIn.</p>
+    <button class="split-cta">View AI Work →</button>
+  </div>
+
+  <div class="split split-creative" onclick="showView('creative')">
+    <div class="split-eyebrow">Film, Studio &amp; Creative PE</div>
+    <div class="split-label"><span class="typewriter">Creative</span></div>
+    <p class="split-desc">Feature films in development, children's animation, performance work, and creative prompt engineering for cinema and cultural institutions.</p>
+    <button class="split-cta">View Creative Work →</button>
+  </div>
+
+  <div class="split-footer">
+    <div class="split-name-center">Sheba Anyanwu &nbsp;·&nbsp; New York · Berlin · Accra</div>
+  </div>
+
+</div>
+
+<!-- ═══════════ TECH VIEW ═══════════ -->
+<div id="tech-view" class="view tech-view">
+
+  <nav class="port-nav tech-nav">
+    <button class="nav-back" onclick="showView('landing')">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg>
+      Back
+    </button>
+    <span class="nav-id">Sheba Anyanwu — Tech</span>
+    <ul class="nav-links-row">
+      <li><a href="#t-exp">Experience</a></li>
+      <li><a href="#t-work">Projects</a></li>
+      <li><a href="#t-certs">Certifications</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <div class="tech-hero">
+    <div class="tech-hero-eye">AI Prompt Engineer · AI Trainer</div>
+    <h1>Sheba<br><strong>Anyanwu</strong></h1>
+    <p>I write the instructions that teach machines to reason. From training Gemini's multimodal outputs at Google DeepMind to designing constraint enforcement systems for AI ad quality at Google — my work lives at the intersection of language, logic, and human calibration.</p>
+    <div class="tech-pills">
+      <span class="tech-pill hi">Google · Highspring</span>
+      <span class="tech-pill">Google DeepMind · Uber AI</span>
+      <span class="tech-pill">LinkedIn AI Training</span>
+      <span class="tech-pill">Emerge Career</span>
+    </div>
+  </div>
+
+  <!-- Experience -->
+  <section id="t-exp" class="port-section">
+    <div class="s-eye">Career Arc</div>
+    <h2 class="s-title">Experience</h2>
+    <div class="timeline">
+
+      <div class="tl-row">
+        <div class="tl-year">2022 – 2023</div>
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-role">AI Data Contributor</div>
+          <div class="tl-org">Uber AI Solutions · Google DeepMind</div>
+          <div class="tl-desc">Part of Google DeepMind's AI data operations workforce. Built golden datasets and production prompts for Gemini multimodal infographic generation within the F-CUJ (Factuality Critical User Journey) framework. Conducted robustness research via markdown wrapping and promptfoo evaluation.</div>
+          <span class="tl-badge">1099 · Remote</span>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-year">2023 – 2024</div>
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-role">Prompt Engineer</div>
+          <div class="tl-org">Emerge Career</div>
+          <div class="tl-desc">Sole prompt engineer designing an AI customer support agent for a CDL training program. Full ownership from system prompt architecture through tone calibration, edge case handling, response template library, and analytics reporting infrastructure.</div>
+          <span class="tl-badge">Consulting · Remote</span>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-year">2024 – Present</div>
+        <div class="tl-dot red"></div>
+        <div class="tl-body">
+          <div class="tl-role">Prompt Engineer</div>
+          <div class="tl-org">Google · via Highspring</div>
+          <div class="tl-desc">Constraint enforcement prompt design across 19 flag categories for ACI Image and ACI Text ad quality workflows. Auto-rater development on Animation Gen. Primary responsibility: the reasoning and storytelling layer — writing prompts that explain model decisions clearly enough for human rater calibration at scale.</div>
+          <span class="tl-badge">Contract · Remote</span>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-year">2025 – Present</div>
+        <div class="tl-dot red"></div>
+        <div class="tl-body">
+          <div class="tl-role">AI Trainer · Generalists Group</div>
+          <div class="tl-org">LinkedIn</div>
+          <div class="tl-desc">Software Engineering AI Training project. Review, evaluation, and writing tasks supporting LinkedIn's model improvement pipeline.</div>
+          <span class="tl-badge">1099 · Remote</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="t-work" class="port-section alt">
+    <div class="s-eye">Industry</div>
+    <h2 class="s-title">AI Work — Selected Projects</h2>
+    <div class="cases-grid">
+
+      <div class="case-card" onclick="showProject('aci-prompts')">
+        <div class="cc-client">Google · Highspring · Ad Quality</div>
+        <div class="cc-title">ACI Constraint Enforcement Prompts</div>
+        <p class="cc-desc">Designed a suite of 19 constraint enforcement prompts for Google's ACI Image and ACI Text ad quality workflows. Each prompt instructs Gemini to make binary pass/fail determinations on advertiser content with human-readable reasoning for rater calibration.</p>
+        <div class="cc-meta">
+          <div><div class="meta-lbl">Method</div><div class="meta-txt">Reverse-engineered output schemas from rater UI. Structured JSON output with reasoning fields. Iterated against precision/recall metrics in Run Tracker.</div></div>
+          <div><div class="meta-lbl">Output</div><div class="meta-txt">19 production-ready prompts. Human Ops calibration documentation. ACI results interpretation guide.</div></div>
+          <div><div class="meta-lbl">Impact</div><div class="meta-txt">Enabled non-technical raters to validate AI decisions at scale through explicit reasoning chains.</div></div>
+        </div>
+        <div class="cc-tags">
+          <span class="tag">Gemini</span><span class="tag">JSON Output</span><span class="tag">Constraint Enforcement</span><span class="tag">Human Calibration</span>
+        </div>
+      </div>
+
+      <div class="case-card" onclick="showProject('animation-gen')">
+        <div class="cc-client">Google · Highspring · Ad Quality</div>
+        <div class="cc-title">Animation Gen Auto-Rater</div>
+        <p class="cc-desc">Contributed to replacing one human rater with an AI auto-rater for animated ad content evaluation. Responsible for the reasoning layer — writing prompts that explain model decisions with enough clarity for downstream human oversight.</p>
+        <div class="cc-meta">
+          <div><div class="meta-lbl">Method</div><div class="meta-txt">Mapped human rater guidelines into prompt instruction sets. Wrote reasoning explanations for cross-team interpretability.</div></div>
+          <div><div class="meta-lbl">Output</div><div class="meta-txt">Automated animation quality rating templates. Workflow diagrams. Project brief with keyword glossary.</div></div>
+          <div><div class="meta-lbl">Impact</div><div class="meta-txt">Accelerated rater pipeline throughput. Built reusable documentation for future auto-rater projects.</div></div>
+        </div>
+        <div class="cc-tags">
+          <span class="tag">Auto-Rater</span><span class="tag">Animation</span><span class="tag">Reasoning Design</span><span class="tag">Gemini</span>
+        </div>
+      </div>
+
+      <div class="case-card" onclick="showProject('gemini-infographics')">
+        <div class="cc-client">Uber AI Solutions · Google DeepMind</div>
+        <div class="cc-title">Gemini Infographic Generation Training</div>
+        <p class="cc-desc">Built golden datasets and production prompts to train Gemini's multimodal infographic generation within the F-CUJ framework — where AI-generated infographics must meet strict factual accuracy standards because errors directly mislead users.</p>
+        <div class="cc-meta">
+          <div><div class="meta-lbl">Method</div><div class="meta-txt">F-CUJ rubric-scored golden datasets ensuring accuracy, verifiability, and real-world consistency.</div></div>
+          <div><div class="meta-lbl">Output</div><div class="meta-txt">Golden datasets across infographic types. Production prompts for multimodal visualization. Markdown wrapping for robustness via promptfoo.</div></div>
+          <div><div class="meta-lbl">Impact</div><div class="meta-txt">Training data fed directly into Gemini's multimodal development pipeline.</div></div>
+        </div>
+        <div class="cc-tags">
+          <span class="tag">Gemini</span><span class="tag red">F-CUJ</span><span class="tag">Golden Dataset</span><span class="tag">Multimodal</span><span class="tag">promptfoo</span>
+        </div>
+      </div>
+
+      <div class="case-card" onclick="showProject('emerge-agent')">
+        <div class="cc-client">Emerge Career · CDL Training Program</div>
+        <div class="cc-title">AI Customer Support Agent</div>
+        <p class="cc-desc">Designed and built an AI-powered customer support agent for a commercial driver's license training program as sole prompt engineer — full ownership from architecture through QA and client delivery.</p>
+        <div class="cc-meta">
+          <div><div class="meta-lbl">Method</div><div class="meta-txt">System prompt architecture, tone calibration, edge case taxonomy, response template library, analytics dashboard.</div></div>
+          <div><div class="meta-lbl">Output</div><div class="meta-txt">Fully scoped AI support agent. Response template library. Analytics and reporting tools.</div></div>
+          <div><div class="meta-lbl">Impact</div><div class="meta-txt">End-to-end solo ownership of an AI product from architecture to delivery.</div></div>
+        </div>
+        <div class="cc-tags">
+          <span class="tag">System Prompt</span><span class="tag">Tone Design</span><span class="tag">Edge Cases</span><span class="tag">AI Agent</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section id="t-certs" class="port-section">
+    <div class="s-eye">Credentials</div>
+    <h2 class="s-title">Education &amp; Certifications</h2>
+    <div class="cert-grid">
+
+      <div class="cert-card">
+        <div class="cert-dot active"></div>
+        <div>
+          <div class="cert-name">Google Data Analytics Professional Certificate</div>
+          <div class="cert-org">Google · Coursera</div>
+          <div class="cert-desc">Eight-course program covering data cleaning, analysis, SQL, and visualization with hands-on capstone.</div>
+          <span class="cert-badge badge-ip">In Progress</span>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-dot active"></div>
+        <div>
+          <div class="cert-name">Google AI Essentials Professional Certificate</div>
+          <div class="cert-org">Google · Coursera</div>
+          <div class="cert-desc">Foundations of AI and machine learning with practical applications in prompt design and responsible AI.</div>
+          <span class="cert-badge badge-ip">In Progress</span>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-dot done"></div>
+        <div>
+          <div class="cert-name">Full-Stack Development Bootcamp</div>
+          <div class="cert-org">CodeOp · Barcelona</div>
+          <div class="cert-desc">Intensive web development program. Technical foundation underpinning prompt engineering and AI pipeline work.</div>
+          <span class="cert-badge badge-done">Complete</span>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-dot done"></div>
+        <div>
+          <div class="cert-name">M.A. Digital Journalism</div>
+          <div class="cert-org">New York University</div>
+          <div class="cert-desc">Graduate training in storytelling, editorial strategy, and media analysis — the foundation of the reasoning layer that defines this work.</div>
+          <span class="cert-badge badge-done">Complete</span>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-dot done"></div>
+        <div>
+          <div class="cert-name">B.A. Political Science & Communication</div>
+          <div class="cert-org">Rutgers University</div>
+          <div class="cert-desc">Undergraduate foundation in media systems, political theory, and communication — grounding for work spanning journalism, content strategy, and AI evaluation.</div>
+          <span class="cert-badge badge-done">Complete</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="port-footer">
+    <div>
+      <div class="footer-name">Sheba <span>Anyanwu</span></div>
+      <div class="footer-contact">Available for consulting &nbsp;·&nbsp; <a href="mailto:shanyanwu@gmail.com">shanyanwu@gmail.com</a></div>
+    </div>
+    <div class="footer-right">Prompt Engineer · AI Trainer · Writer<br>New York · Berlin · Accra</div>
+  </footer>
+
+</div><!-- /tech-view -->
+
+<!-- ═══════════ CREATIVE VIEW ═══════════ -->
+<div id="creative-view" class="view creative-view">
+
+  <nav class="port-nav creative-nav">
+    <button class="nav-back" onclick="showView('landing')">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg>
+      Back
+    </button>
+    <span class="nav-id" style="color:var(--red);">Sheba Anyanwu — Creative</span>
+    <ul class="nav-links-row">
+      <li><a href="#c-pe" style="color:var(--text-muted);">Creative PE</a></li>
+      <li><a href="#c-film" style="color:var(--text-muted);">Film</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <div class="creative-hero">
+    <div class="creative-hero-eye">Filmmaker · Creative Technologist · Storyteller</div>
+    <h1>Sheba<br><strong>Anyanwu</strong></h1>
+    <p>My creative practice spans feature film development, children's animation, live performance, and prompt engineering applied to cinema, museums, and cultural research. Language as infrastructure — for machines and for stories.</p>
+    <div class="creative-pills">
+      <span class="creative-pill hi">OCHE Studio · PIKIN</span>
+      <span class="creative-pill">Schwarzisch · In The Fattening Room</span>
+      <span class="creative-pill">Cinelogue · Berlin & London</span>
+      <span class="creative-pill">Kahlil Joseph · Kandis Williams</span>
+    </div>
+  </div>
+
+  <!-- Creative PE -->
+  <section id="c-pe" class="port-section">
+    <div class="s-eye" style="color:var(--red);">Creative Practice</div>
+    <h2 class="s-title" style="color:var(--text);">Prompt Engineering — Creative Projects</h2>
+    <div class="creative-grid">
+
+      <div class="c-card wide" onclick="showProject('cinema-engine')">
+        <div class="c-client">Independent Research · African & Third Cinema</div>
+        <div class="c-title">Cinema Analysis Engine</div>
+        <p class="c-desc" style="max-width:680px;">A prompt system that reads film synopses and extracts genre, key themes, directorial style signals, and target audience — with sourced reasoning for every extraction. Developed as a research tool for African cinema and Third Cinema scholarship, where existing NLP datasets are sparse and community-built corpora are needed.</p>
+        <div class="c-meta">
+          <div><div class="c-lbl">Method</div><div class="c-txt">Chain-of-thought extraction prompt. Tested against IMDB and curated African film corpus. Golden dataset built manually from primary sources.</div></div>
+          <div><div class="c-lbl">Output</div><div class="c-txt">Reusable film analysis template. Genre/theme taxonomy for African and diasporic cinema. Research-ready extraction pipeline.</div></div>
+          <div><div class="c-lbl">Significance</div><div class="c-txt">Addresses a real gap in AI tooling for non-Western film scholarship. Demonstrates prompt engineering applied to cultural analysis at research quality.</div></div>
+        </div>
+        <div class="c-tags">
+          <span class="c-tag">Cinema</span><span class="c-tag">African Film</span><span class="c-tag">Third Cinema</span><span class="c-tag blue">Golden Dataset</span><span class="c-tag blue">Extraction</span>
+        </div>
+      </div>
+
+      <div class="c-cardNone" onclick="showProject('museum-interpreter')">
+        <div class="c-client">Art & Cultural Institutions</div>
+        <div class="c-title">Museum Interpreter</div>
+        <p class="c-desc">A tone-switching prompt system that reads museum artwork descriptions and generates three outputs simultaneously: a curator's note, a plain-English visitor explainer, and a symbol and motif analysis.</p>
+        <div class="c-meta">
+          <div><div class="c-lbl">Method</div><div class="c-txt">Multi-output prompt with explicit audience parameters. Tested on MoMA, Tate, and African art collections. Tone calibration across three registers.</div></div>
+          <div><div class="c-lbl">Application</div><div class="c-txt">Museum accessibility tooling. Multilingual exhibition support. Educational content generation for cultural institutions.</div></div>
+        </div>
+        <div class="c-tags">
+          <span class="c-tag">Tone Switching</span><span class="c-tag">Multi-Output</span><span class="c-tag blue">Museums</span><span class="c-tag blue">Accessibility</span>
+        </div>
+      </div>
+
+      <div class="c-cardNone" onclick="showProject('nigerian-media')">
+        <div class="c-client">Gender & Media Research</div>
+        <div class="c-title">Nigerian Media Language Detector</div>
+        <p class="c-desc">A prompt system that detects euphemistic and evasive language patterns in Nigerian news coverage of sexual assault — identifying substitutions of indirect language for direct terminology and flagging the rhetorical mechanisms used.</p>
+        <div class="c-meta">
+          <div><div class="c-lbl">Method</div><div class="c-txt">Critical reasoning prompt with pattern taxonomy. Original golden dataset from Nigerian publication archives.</div></div>
+          <div><div class="c-lbl">Significance</div><div class="c-txt">Original research at the intersection of AI, journalism, and gender studies. Demonstrates social critique at academic quality.</div></div>
+        </div>
+        <div class="c-tags">
+          <span class="c-tag">Nigeria</span><span class="c-tag">Critical Reasoning</span><span class="c-tag blue">Media Analysis</span><span class="c-tag blue">Gender Studies</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Film -->
+  <section id="c-film" class="port-section alt">
+    <div class="s-eye" style="color:var(--red);">Film & Studio</div>
+    <h2 class="s-title" style="color:var(--text);">Film &amp; Studio Work</h2>
+    <div class="film-list">
+
+      <div class="film-row">
+        <div class="film-type">Feature Film</div>
+        <div>
+          <div class="film-title">Schwarzisch</div>
+          <div class="film-desc">A feature film rooted in three years in Berlin's Schöneberg neighborhood — exploring Blackness, belonging, and the diasporic experience of European city life.</div>
+        </div>
+        <div class="film-status fs-dev">In Development</div>
+      </div>
+
+      <div class="film-row">
+        <div class="film-type">Feature Film</div>
+        <div>
+          <div class="film-title">In The Fattening Room</div>
+          <div class="film-desc">A feature drawing from pre-colonial Igbo tradition and the original manuscript world of <em>The Whispers</em> — a story of ritual, womanhood, and cultural inheritance.</div>
+        </div>
+        <div class="film-status fs-dev">In Development</div>
+      </div>
+
+      <div class="film-row">
+        <div class="film-type">Children's Brand</div>
+        <div>
+          <div class="film-title">PIKIN · OCHE Studio</div>
+          <div class="film-desc">An original children's animated content brand under OCHE Studio — designed for international distribution with African storytelling at its center.</div>
+        </div>
+        <div class="film-status fs-active">Active</div>
+      </div>
+
+      <div class="film-row">
+        <div class="film-type">Editorial</div>
+        <div>
+          <div class="film-title">Cinelogue</div>
+          <div class="film-desc">Editorial producer coordinating film screenings across Berlin and London, conducting filmmaker interviews for podcast, and managing social media and web strategy.</div>
+        </div>
+        <div class="film-status fs-active">Ongoing</div>
+      </div>
+
+      <div class="film-row">
+        <div class="film-type">Performance</div>
+        <div>
+          <div class="film-title">Collaborative Performance Work</div>
+          <div class="film-desc">Performer in works by Kahlil Joseph (BLK NWS) and Kandis Williams (A/THEY) — interdisciplinary projects at the intersection of film, live art, and critical Blackness.</div>
+        </div>
+        <div class="film-status fs-active">Ongoing</div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="port-footer">
+    <div>
+      <div class="footer-name">Sheba <span>Anyanwu</span></div>
+      <div class="footer-contact">Open to creative collaborations &nbsp;·&nbsp; <a href="mailto:shanyanwu@gmail.com">shanyanwu@gmail.com</a></div>
+    </div>
+    <div class="footer-right">Filmmaker · Writer · Storyteller<br>New York · Berlin · Accra</div>
+  </footer>
+
+</div><!-- /creative-view -->
+
+<!-- ═══════════ PROJECT DETAIL PAGES ═══════════ -->
+
+<!-- TECH PROJECT: ACI Prompts -->
+<div id="proj-aci-prompts" class="view">
+  <nav class="port-nav tech-nav">
+    <button class="nav-back" onclick="showView('tech')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg>Back to Tech</button>
+    <span class="nav-id">Case Study</span>
+    <span></span>
+  </nav>
+  <div class="proj-hero">
+    <div class="proj-eyebrow">Google · Highspring · Ad Quality</div>
+    <h1 class="proj-title">ACI Constraint Enforcement Prompts</h1>
+    <div class="proj-client">Prompt Engineering · 2024 – Present</div>
+    <div class="proj-tags-row">
+      <span class="tag">Gemini</span><span class="tag">JSON Output</span><span class="tag">Constraint Enforcement</span><span class="tag">Human Calibration</span>
+    </div>
+  </div>
+  <div class="proj-body">
+    <p class="proj-lede">Designed a suite of 19 constraint enforcement prompts for Google's ACI Image and ACI Text ad quality workflows — each one instructing Gemini to make binary pass/fail determinations on advertiser content with human-readable reasoning legible enough for rater calibration.</p>
+    <div class="proj-block">
+      <div class="proj-block-label">The Problem</div>
+      <p class="proj-block-text">Ad quality review at Google's scale requires consistent, auditable decisions across thousands of advertiser submissions per category. Human raters needed AI assistance that didn't just flag violations, but explained its reasoning in language a non-technical reviewer could verify and trust.</p>
+    </div>
+    <div class="proj-block">
+      <div class="proj-block-label">Method</div>
+      <p class="proj-block-text">Reverse-engineered output schemas directly from rater UI requirements, ensuring the model's output slotted cleanly into existing review tooling. Designed prompts around structured JSON output with explicit reasoning fields for every determination.</p>
+      <p class="proj-block-text">Iterated continuously against precision and recall metrics tracked in Run Tracker, refining prompt language each sprint cycle to close gaps between model judgment and human rater consensus.</p>
+    </div>
+    <div class="proj-block">
+      <div class="proj-block-label">Output</div>
+      <p class="proj-block-text">19 production-ready constraint enforcement prompts spanning the full ACI flag taxonomy. A reasoning documentation layer built specifically for Human Ops calibration sessions. An ACI results interpretation guide used across the broader ad quality team.</p>
+    </div>
+    <div class="proj-block">
+      <div class="proj-block-label">Impact</div>
+      <p class="proj-block-text">Enabled non-technical raters to validate AI decisions at scale through explicit reasoning chains — reducing ambiguity in the human review loop and accelerating calibration cycles across the ACI Text sprint structure.</p>
+    </div>
+  </div>
+  <div class="proj-nav-footer">
+    <button class="proj-nav-link" onclick="showView('tech')">← All Tech Projects</button>
+    <button class="proj-nav-link" onclick="showProject('animation-gen')">Next: Animation Gen Auto-Rater →</button>
+  </div>
+</div>
+
+<!-- TECH PROJECT: Animation Gen -->
+<div id="proj-animation-gen" class="view">
+  <nav class="port-nav tech-nav">
+    <button class="nav-back" onclick="showView('tech')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg>Back to Tech</button>
+    <span class="nav-id">Case Study</span>
+    <span></span>
+  </nav>
+  <div class="proj-hero">
+    <div class="proj-eyebrow">Google · Highspring · Ad Quality</div>
+    <h1 class="proj-title">Animation Gen Auto-Rater</h1>
+    <div class="proj-client">Prompt Engineering · 2024 – Present</div>
+    <div class="proj-tags-row">
+      <span class="tag">Auto-Rater</span><span class="tag">Animation</span><span class="tag">Reasoning Design</span><span class="tag">Gemini</span>
+    </div>
+  </div>
+  <div class="proj-body">
+    <p class="proj-lede">Contributed to an effort to replace one human rater with an AI auto-rater for animated ad content evaluation — focused specifically on the reasoning and storytelling layer that makes automated decisions trustworthy to human reviewers.</p>
+    <div class="proj-block">
+      <div class="proj-block-label">The Problem</div>
+      <p class="proj-block-text">Animated ad content evaluation is labor-intensive and highly subjective. The team needed an AI system capable of replicating one full rater's judgment — but any automated decision had to come with reasoning clear enough for a human to sanity-check without re-watching the content themselves.</p>
+    </div>
+    <div class="proj-block">
+      <div class="proj-block-label">Method</div>
+      <p class="proj-block-text">Mapped existing human rater guidelines directly into structured prompt instruction sets, preserving the nuance of the original criteria. Wrote reasoning explanations designed specifically for cross-team interpretability — engineers, raters, and stakeholders all needed to read the same output and trust it.</p>
+    </div>
+    <div class="proj-block">
+      <div class="proj-block-label">Output</div>
+      <p class="proj-block-text">Prompt templates for automated animation quality rating. Workflow diagrams clarifying the auto-rater pipeline. A project brief with keyword glossary built to align stakeholders unfamiliar with prompt engineering terminology.</p>
+    </div>
+    <div class="proj-block">
+      <div class="proj-block-label">Impact</div>
+      <p class="proj-block-text">Accelerated rater pipeline throughput and created reusable documentation infrastructure that the team has since applied to subsequent auto-rater projects beyond Animation Gen.</p>
+    </div>
+  </div>
+  <div class="proj-nav-footer">
+    <button class="proj-nav-link" onclick="showProject('aci-prompts')">← ACI Constraint Prompts</button>
+    <button class="proj-nav-link" onclick="showProject('gemini-infographics')">Next: Gemini Infographics →</button>
+  </div>
+</div>
+
+<!-- TECH PROJECT: Gemini Infographics -->
+<div id="proj-gemini-infographics" class="view">
+  <nav class="port-nav tech-nav">
+    <button class="nav-back" onclick="showView('tech')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg>Back to Tech</button>
+    <span class="nav-id">Case Study</span>
+    <span></span>
+  </nav>
+  <div class="proj-hero">
+    <div class="proj-eyebrow">Uber AI Solutions · Google DeepMind</div>
+    <h1 class="proj-title">Gemini Infographic Generation Training</h1>
+    <div class="proj-client">AI Data Contributor · 2022 – 2023</div>
+    <div class="proj-tags-row">
+      <span class="tag">Gemini</span><span class="tag red">F-CUJ</span><span class="tag">Golden Dataset</span><span class="tag">Multimodal</span><span class="tag">promptfoo</span>
+    </div>
+  </div>
+  <div class="proj-body">
+    <p class="proj-lede">Built golden datasets and production prompts to train Gemini's multimodal infographic generation capabilities — working within Google DeepMind's AI data operations pipeline to deliver factuality-validated, rubric-scored training data at production quality.</p>
+    <div class="proj-block">
+      <div class="proj-block-label">The Problem</div>
+      <p class="proj-block-text">Infographic generation is an F-CUJ — a Factuality Critical User Journey — meaning a successful outcome depends entirely on the model providing information that is accurate, verifiable, and consistent with real-world facts. Errors here don't just look bad; they actively mislead the people viewing them.</p>
+    </div>
+    <div class="proj-block">
+      <div class="proj-block-label">Method</div>
+      <p class="proj-block-text">Built golden datasets governed by strict rubrics to meet F-CUJ data limits, ensuring every training example modeled the accuracy bar the system needed to hit in production. In parallel, conducted markdown wrapping work — labeling and rewriting content to teach the model better syntax contextualization.</p>
+      <p class="proj-block-text">Used promptfoo to evaluate model robustness across varied prompt structures, stress-testing performance rather than just confirming expected outputs.</p>
+    </div>
+    <div class="proj-block">
+      <div class="proj-block-label">Output</div>
+      <p class="proj-block-text">Golden datasets spanning multiple infographic formats. Production prompts feeding directly into Gemini's multimodal development pipeline. Robustness research findings from markdown wrapping evaluation.</p>
+    </div>
+    <div class="proj-block">
+      <div class="proj-block-label">Impact</div>
+      <p class="proj-block-text">Training data contributed directly to one of Gemini's core multimodal capabilities, with quality standards high enough to meet Google DeepMind's white-glove data delivery process.</p>
+    </div>
+  </div>
+  <div class="proj-nav-footer">
+    <button class="proj-nav-link" onclick="showProject('animation-gen')">← Animation Gen Auto-Rater</button>
+    <button class="proj-nav-link" onclick="showProject('emerge-agent')">Next: Emerge AI Agent →</button>
+  </div>
+</div>
+
+<!-- TECH PROJECT: Emerge Agent -->
+<div id="proj-emerge-agent" class="view">
+  <nav class="port-nav tech-nav">
+    <button class="nav-back" onclick="showView('tech')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg>Back to Tech</button>
+    <span class="nav-id">Case Study</span>
+    <span></span>
+  </nav>
+  <div class="proj-hero">
+    <div class="proj-eyebrow">Emerge Career · CDL Training Program</div>
+    <h1 class="proj-title">AI Customer Support Agent</h1>
+    <div class="proj-client">Prompt Engineer (Sole) · 2023 – 2024</div>
+    <div class="proj-tags-row">
+      <span class="tag">System Prompt</span><span class="tag">Tone Design</span><span class="tag">Edge Cases</span><span class="tag">AI Agent</span>
+    </div>
+  </div>
+  <div class="proj-body">
+    <p class="proj-lede">Designed and built an AI-powered customer support agent for a commercial driver's license training program — serving as the sole prompt engineer on the engagement, with full ownership from system architecture through quality assurance and delivery.</p>
+    <div class="proj-block">
+      <div class="proj-block-label">The Problem</div>
+      <p class="proj-block-text">Emerge Career needed a support agent capable of handling a wide range of student questions about CDL training logistics, requirements, and program details — with a tone that felt supportive and human rather than robotic, since many students were navigating a high-stakes career transition.</p>
+    </div>
+    <div class="proj-block">
+      <div class="proj-block-label">Method</div>
+      <p class="proj-block-text">Built the full system prompt architecture from scratch, including persona definition and tone calibration tuned to the program's student base. Developed an edge case taxonomy to anticipate ambiguous or sensitive questions, paired with a response template library to keep answers consistent without sounding scripted.</p>
+    </div>
+    <div class="proj-block">
+      <div class="proj-block-label">Output</div>
+      <p class="proj-block-text">A fully scoped AI support agent system. A reusable response template library. An analytics dashboard and reporting infrastructure giving stakeholders visibility into common questions and agent performance.</p>
+    </div>
+    <div class="proj-block">
+      <div class="proj-block-label">Impact</div>
+      <p class="proj-block-text">First engagement with full end-to-end solo ownership of an AI product — from architecture through client delivery — establishing the system design instincts later applied to Google's ACI and Animation Gen work.</p>
+    </div>
+  </div>
+  <div class="proj-nav-footer">
+    <button class="proj-nav-link" onclick="showProject('gemini-infographics')">← Gemini Infographics</button>
+    <button class="proj-nav-link" onclick="showProject('aci-prompts')">Back to Start →</button>
+  </div>
+</div>
+
+<!-- CREATIVE PROJECT: Cinema Engine -->
+<div id="proj-cinema-engine" class="view creative-detail">
+  <nav class="port-nav creative-nav">
+    <button class="nav-back" onclick="showView('creative')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg>Back to Creative</button>
+    <span class="nav-id" style="color:var(--red);">Case Study</span>
+    <span></span>
+  </nav>
+  <div class="proj-hero creative-flavor">
+    <div class="proj-eyebrow">Independent Research · African & Third Cinema</div>
+    <h1 class="proj-title">Cinema Analysis Engine</h1>
+    <div class="proj-client">Creative Prompt Engineering</div>
+    <div class="proj-tags-row">
+      <span class="c-tag">Cinema</span><span class="c-tag">African Film</span><span class="c-tag">Third Cinema</span><span class="c-tag blue">Golden Dataset</span><span class="c-tag blue">Extraction</span>
+    </div>
+  </div>
+  <div class="proj-body">
+    <p class="proj-lede">A prompt system that reads film synopses and extracts genre, key themes, directorial style signals, and target audience — with sourced reasoning for every extraction. Built as a research tool for African cinema and Third Cinema scholarship, where existing NLP datasets are sparse.</p>
+    <div class="proj-block">
+      <div class="proj-block-label">The Gap</div>
+      <p class="proj-block-text">Mainstream film analysis tooling is trained almost exclusively on Western cinema corpora. African and diasporic film scholarship has no comparable infrastructure — meaning researchers either do this analysis entirely by hand or use tools that misread the genre conventions and thematic vocabulary of the work entirely.</p>
+    </div>
+    <div class="proj-block">
+      <div class="proj-block-label">Method</div>
+      <p class="proj-block-text">Designed a chain-of-thought extraction prompt that walks through genre signals, thematic content, and directorial style markers before arriving at a classification — making the reasoning auditable rather than a black box. Tested against both IMDB entries and a curated African film corpus to compare baseline performance.</p>
+      <p class="proj-block-text">Built a golden dataset manually from primary sources, since no existing benchmark covered this material adequately.</p>
+    </div>
+    <div class="proj-block">
+      <div class="proj-block-label">Output</div>
+      <p class="proj-block-text">A reusable film analysis prompt template. A genre and theme taxonomy built specifically around African and diasporic cinema conventions. A research-ready extraction pipeline that scholars could apply to their own corpora.</p>
+    </div>
+    <div class="proj-block">
+      <div class="proj-block-label">Significance</div>
+      <p class="proj-block-text">Demonstrates that prompt engineering methodology — golden datasets, rubric design, chain-of-thought reasoning — applies just as rigorously to cultural and humanities research as it does to commercial AI products.</p>
+    </div>
+  </div>
+  <div class="proj-nav-footer">
+    <button class="proj-nav-link" onclick="showView('creative')">← All Creative Work</button>
+    <button class="proj-nav-link" onclick="showProject('museum-interpreter')">Next: Museum Interpreter →</button>
+  </div>
+</div>
+
+<!-- CREATIVE PROJECT: Museum Interpreter -->
+<div id="proj-museum-interpreter" class="view creative-detail">
+  <nav class="port-nav creative-nav">
+    <button class="nav-back" onclick="showView('creative')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg>Back to Creative</button>
+    <span class="nav-id" style="color:var(--red);">Case Study</span>
+    <span></span>
+  </nav>
+  <div class="proj-hero creative-flavor">
+    <div class="proj-eyebrow">Art & Cultural Institutions</div>
+    <h1 class="proj-title">Museum Interpreter</h1>
+    <div class="proj-client">Creative Prompt Engineering</div>
+    <div class="proj-tags-row">
+      <span class="c-tag">Tone Switching</span><span class="c-tag">Multi-Output</span><span class="c-tag blue">Museums</span><span class="c-tag blue">Accessibility</span>
+    </div>
+  </div>
+  <div class="proj-body">
+    <p class="proj-lede">A tone-switching prompt system that reads museum artwork descriptions and generates three outputs simultaneously: a curator's note for art-world audiences, a plain-English explainer for general visitors, and a symbol and motif analysis.</p>
+    <div class="proj-block">
+      <div class="proj-block-label">The Gap</div>
+      <p class="proj-block-text">Most museum wall text is written for one audience at a time, forcing institutions to choose between scholarly depth and visitor accessibility. Smaller institutions especially lack the staff to produce multiple versions of every piece of interpretive text.</p>
+    </div>
+    <div class="proj-block">
+      <div class="proj-block-label">Method</div>
+      <p class="proj-block-text">Built a single multi-output prompt with explicit audience parameters baked into the instruction set, so one source description generates three distinct registers without three separate prompt calls. Tested against artwork descriptions from MoMA, Tate, and African art collections to confirm the tone calibration held across very different visual traditions.</p>
+    </div>
+    <div class="proj-block">
+      <div class="proj-block-label">Application</div>
+      <p class="proj-block-text">Museum accessibility tooling for institutions without dedicated education staff. Multilingual exhibition support, since each output register can be translated independently. Educational content generation for schools and cultural programming.</p>
+    </div>
+  </div>
+  <div class="proj-nav-footer">
+    <button class="proj-nav-link" onclick="showProject('cinema-engine')">← Cinema Analysis Engine</button>
+    <button class="proj-nav-link" onclick="showProject('nigerian-media')">Next: Nigerian Media Detector →</button>
+  </div>
+</div>
+
+<!-- CREATIVE PROJECT: Nigerian Media -->
+<div id="proj-nigerian-media" class="view creative-detail">
+  <nav class="port-nav creative-nav">
+    <button class="nav-back" onclick="showView('creative')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg>Back to Creative</button>
+    <span class="nav-id" style="color:var(--red);">Case Study</span>
+    <span></span>
+  </nav>
+  <div class="proj-hero creative-flavor">
+    <div class="proj-eyebrow">Gender & Media Research</div>
+    <h1 class="proj-title">Nigerian Media Language Detector</h1>
+    <div class="proj-client">Creative Prompt Engineering</div>
+    <div class="proj-tags-row">
+      <span class="c-tag">Nigeria</span><span class="c-tag">Critical Reasoning</span><span class="c-tag blue">Media Analysis</span><span class="c-tag blue">Gender Studies</span>
+    </div>
+  </div>
+  <div class="proj-body">
+    <p class="proj-lede">A prompt system that detects euphemistic and evasive language patterns in Nigerian news coverage of sexual assault — identifying when publications substitute indirect language for direct terminology and flagging the rhetorical mechanisms used.</p>
+    <div class="proj-block">
+      <div class="proj-block-label">The Gap</div>
+      <p class="proj-block-text">Media coverage of sexual assault in Nigerian press frequently relies on euphemism and passive construction in ways that obscure accountability — a pattern well documented qualitatively by media scholars but rarely studied at scale, since no tooling existed to detect it systematically across large bodies of text.</p>
+    </div>
+    <div class="proj-block">
+      <div class="proj-block-label">Method</div>
+      <p class="proj-block-text">Designed a critical reasoning prompt built around a pattern taxonomy of evasive language strategies — euphemism substitution, passive voice deflection, victim-blaming framing, and ambiguous attribution. Built an original golden dataset by hand from Nigerian publication archives, since no existing dataset captured this phenomenon.</p>
+    </div>
+    <div class="proj-block">
+      <div class="proj-block-label">Significance</div>
+      <p class="proj-block-text">An original research contribution sitting at the intersection of AI, journalism studies, and gender studies — demonstrating that prompt engineering can support rigorous social critique and media literacy research at academic quality, not just commercial product work.</p>
+    </div>
+  </div>
+  <div class="proj-nav-footer">
+    <button class="proj-nav-link" onclick="showProject('museum-interpreter')">← Museum Interpreter</button>
+    <button class="proj-nav-link" onclick="showProject('cinema-engine')">Back to Start →</button>
+  </div>
+</div>
+
+<script>
+  function showView(name) {
+    document.querySelectorAll('.view, #landing').forEach(el => el.classList.remove('active'));
+    const target = document.getElementById(name === 'landing' ? 'landing' : (name + '-view'));
+    if (target) {
+      target.classList.add('active');
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function showProject(id) {
+    document.querySelectorAll('.view, #landing').forEach(el => el.classList.remove('active'));
+    const target = document.getElementById('proj-' + id);
+    if (target) {
+      target.classList.add('active');
+      window.scrollTo(0, 0);
+    }
+  }
+</script>
+</body>
+</html>
